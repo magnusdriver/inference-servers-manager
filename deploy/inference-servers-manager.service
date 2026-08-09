@@ -1,0 +1,17 @@
+[Unit]
+Description=Inference Servers Manager
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/inference-servers-manager/server \
+  --port 8080 \
+  --models-dir /opt/models \
+  --llama-bin /usr/local/bin/llama-server
+Restart=on-failure
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target
